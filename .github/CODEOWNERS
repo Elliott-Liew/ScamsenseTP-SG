@@ -1,0 +1,28 @@
+# Each folder's owner is automatically asked to review changes to it.
+# Later lines win over earlier ones, so keep this order.
+
+*                                       @Elliott-Liew
+
+# Module A: Juen
+/index.html                             @Juen-Lee
+/shared.css                             @Juen-Lee
+/learn/                                 @Juen-Lee
+/data/                                  @Juen-Lee
+
+# Module B: Elliott
+/quiz/                                  @Elliott-Liew
+
+# Module C: Marcus
+/backend/                               @Marcus-ChanYJ
+
+# Module A's admin screens inside the backend (must stay after /backend/)
+/backend/templates/admin/               @Juen-Lee
+/backend/static/admin/                  @Juen-Lee
+
+# Module D: David
+/dashboard/                             @David-Png
+/docs/responses-csv-spec.md             @David-Png
+
+# Repo owner
+/README.md                              @Elliott-Liew
+/.github/                               @Elliott-Liew
