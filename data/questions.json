@@ -1,0 +1,962 @@
+[
+  {
+    "id": "Q001",
+    "set": "practice",
+    "channel": "sms",
+    "category": "bank",
+    "difficulty": 1,
+    "sender_name": "DBS",
+    "sender_address": "+65 8123 4567",
+    "subject": "",
+    "body": "DBS: Your account has been suspended due to unusual activity. Verify within 24h at dbs-secure-verify.example.com to avoid permanent closure.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "urgency",
+        "evidence": "within 24h"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "dbs-secure-verify.example.com"
+      },
+      {
+        "type": "spoofed_sender",
+        "evidence": "+65 8123 4567"
+      }
+    ],
+    "explanation": "Banks in Singapore do not send clickable links by SMS. The sender is an ordinary mobile number, not DBS's registered sender ID."
+  },
+  {
+    "id": "Q002",
+    "set": "practice",
+    "channel": "whatsapp",
+    "category": "parcel",
+    "difficulty": 1,
+    "sender_name": "SingPost",
+    "sender_address": "+212 6 1234 5678",
+    "subject": "",
+    "body": "Your parcel is on hold due to unpaid fees. Pay the S$1.99 redelivery fee within 24h or it will be returned: singpost-redeliver.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "payment_request",
+        "evidence": "S$1.99 redelivery fee"
+      },
+      {
+        "type": "urgency",
+        "evidence": "within 24h"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "singpost-redeliver.example.com"
+      },
+      {
+        "type": "spoofed_sender",
+        "evidence": "+212 6 1234 5678"
+      }
+    ],
+    "explanation": "A tiny fee is a hook to steal card details. The number is from overseas and the link is not SingPost's. Check tracking only in the official SingPost app."
+  },
+  {
+    "id": "Q003",
+    "set": "practice",
+    "channel": "telegram",
+    "category": "job",
+    "difficulty": 1,
+    "sender_name": "Rachel (TalentHub SG)",
+    "sender_address": "@talenthub_hr_rachel",
+    "subject": "",
+    "body": "Hi! I'm Rachel from TalentHub SG. Earn S$300/day just liking YouTube videos from home. No experience needed! Reply YES to start today.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "Earn S$300/day just liking YouTube videos"
+      },
+      {
+        "type": "unusual_channel",
+        "evidence": "@talenthub_hr_rachel"
+      },
+      {
+        "type": "urgency",
+        "evidence": "start today"
+      }
+    ],
+    "explanation": "Real employers don't recruit through random Telegram messages, and no job pays S$300 a day for liking videos. These scams later ask you to top up money to unlock your earnings."
+  },
+  {
+    "id": "Q004",
+    "set": "practice",
+    "channel": "email",
+    "category": "government",
+    "difficulty": 2,
+    "sender_name": "CPF Board",
+    "sender_address": "refunds@cpf-gov-sg.example.com",
+    "subject": "Excess CPF contribution refund",
+    "body": "Dear member,\n\nOur records show you are eligible for a refund of S$1,248.60 from excess CPF contributions. Claim before 15 Jan by logging in with your Singpass at cpf-refund.example.com.\n\nCPF Board",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "refunds@cpf-gov-sg.example.com"
+      },
+      {
+        "type": "credential_request",
+        "evidence": "logging in with your Singpass"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "cpf-refund.example.com"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Claim before 15 Jan"
+      }
+    ],
+    "explanation": "Government emails come from gov.sg addresses, not look-alikes. Never log in with Singpass through an email link; go to the official website yourself."
+  },
+  {
+    "id": "Q005",
+    "set": "practice",
+    "channel": "whatsapp",
+    "category": "ecommerce",
+    "difficulty": 2,
+    "sender_name": "Buyer - Jason",
+    "sender_address": "+65 9234 5678",
+    "subject": "",
+    "body": "Hi, I want to buy your Pokemon cards for S$180. I've already paid through Carousell Protection. Enter your bank details here to receive the money: carousell-payout.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "unusual_channel",
+        "evidence": "+65 9234 5678"
+      },
+      {
+        "type": "credential_request",
+        "evidence": "Enter your bank details"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "carousell-payout.example.com"
+      }
+    ],
+    "explanation": "Buyers who move the chat to WhatsApp and send a payout link are a common Carousell scam. Real Carousell payments show up inside the Carousell app, never through a link."
+  },
+  {
+    "id": "Q006",
+    "set": "practice",
+    "channel": "telegram",
+    "category": "investment",
+    "difficulty": 2,
+    "sender_name": "Crypto Signals VIP",
+    "sender_address": "@sg_crypto_mentor88",
+    "subject": "",
+    "body": "Our members made 35% profit this week! Guaranteed returns, zero risk. Only 5 VIP slots left. Start with just S$500: join at vip-signals.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "Guaranteed returns, zero risk"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Only 5 VIP slots left"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "Start with just S$500"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "vip-signals.example.com"
+      }
+    ],
+    "explanation": "No real investment is guaranteed or risk-free. Pressure from limited slots and a stranger's Telegram group are classic investment scam signs. Check the MAS Financial Institutions Directory first."
+  },
+  {
+    "id": "Q007",
+    "set": "practice",
+    "channel": "whatsapp",
+    "category": "social_impersonation",
+    "difficulty": 3,
+    "sender_name": "Unknown number",
+    "sender_address": "+65 8765 4321",
+    "subject": "",
+    "body": "Hey it's Wei Ming, I changed my number. My PayLah is down, can you help me transfer S$200 to my friend first? I'll pay you back tonight, promise. Don't call, I'm in class.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "I changed my number"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "transfer S$200 to my friend"
+      },
+      {
+        "type": "unusual_channel",
+        "evidence": "Don't call"
+      }
+    ],
+    "explanation": "Friend impersonation scams claim a new number and ask for an urgent transfer. Asking you not to call is the giveaway: call your friend's old number to check."
+  },
+  {
+    "id": "Q008",
+    "set": "practice",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 2,
+    "sender_name": "DBS",
+    "sender_address": "DBS (registered Sender ID)",
+    "subject": "",
+    "body": "DBS: OTP for your S$45.90 transaction at SHOPEE is 482915. Do not share this OTP with anyone. If you did not make this transaction, call 1800 111 1111.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from DBS's registered sender ID, has no link, warns you not to share the OTP, and gives the bank's official hotline."
+  },
+  {
+    "id": "Q009",
+    "set": "practice",
+    "channel": "email",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "SingPost",
+    "sender_address": "notifications@singpost.com",
+    "subject": "Your parcel will arrive on 12 Jan",
+    "body": "Hi,\n\nYour parcel (tracking no. RP123456789SG) is out for delivery and will arrive on 12 Jan between 9am and 6pm. You can also track it at singpost.com or in the SingPost app.\n\nNo payment or action is needed.\n\nSingPost",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. The sender and the link are both the real singpost.com, it asks for no payment or login, and it says no action is needed."
+  },
+  {
+    "id": "Q010",
+    "set": "practice",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "gov.sg",
+    "sender_address": "gov.sg (registered Sender ID)",
+    "subject": "",
+    "body": "Your CDC Vouchers are ready. Claim them yourself at go.gov.sg/cdcvouchers. Government agencies will never ask you to transfer money or share your Singpass details.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from the gov.sg sender ID, the link is a real go.gov.sg short link, and it asks for no money or login details."
+  },
+  {
+    "id": "Q011",
+    "set": "pre",
+    "channel": "sms",
+    "category": "bank",
+    "difficulty": 1,
+    "sender_name": "OCBC",
+    "sender_address": "+65 9012 3456",
+    "subject": "",
+    "body": "OCBC: A login to your account from a new device was detected. If this was not you, cancel it immediately at ocbc-device-cancel.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "+65 9012 3456"
+      },
+      {
+        "type": "urgency",
+        "evidence": "immediately"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "ocbc-device-cancel.example.com"
+      }
+    ],
+    "explanation": "Banks use registered sender IDs, not ordinary mobile numbers, and don't send links by SMS. Check any login alert in the official OCBC app."
+  },
+  {
+    "id": "Q012",
+    "set": "pre",
+    "channel": "whatsapp",
+    "category": "parcel",
+    "difficulty": 1,
+    "sender_name": "Ninja Van",
+    "sender_address": "+63 917 555 0142",
+    "subject": "",
+    "body": "Ninja Van: We tried to deliver your parcel but your address is incomplete. Update it and pay S$2.50 within 12 hours: ninjavan-address.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "+63 917 555 0142"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "pay S$2.50"
+      },
+      {
+        "type": "urgency",
+        "evidence": "within 12 hours"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "ninjavan-address.example.com"
+      }
+    ],
+    "explanation": "An overseas number, a small fee and a deadline are the classic fake delivery pattern. Courier companies don't charge to fix an address."
+  },
+  {
+    "id": "Q013",
+    "set": "pre",
+    "channel": "telegram",
+    "category": "job",
+    "difficulty": 1,
+    "sender_name": "Mr Tan - Shopee Hiring",
+    "sender_address": "@shopee_parttime_hr",
+    "subject": "",
+    "body": "Shopee is hiring part-time reviewers! Rate products in your free time and earn S$80 to S$500 a day. Pay a S$50 registration fee to unlock your first task.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "unusual_channel",
+        "evidence": "@shopee_parttime_hr"
+      },
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "earn S$80 to S$500 a day"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "Pay a S$50 registration fee"
+      }
+    ],
+    "explanation": "Real employers never make you pay to start work, and they don't hire through Telegram messages from strangers."
+  },
+  {
+    "id": "Q014",
+    "set": "pre",
+    "channel": "email",
+    "category": "government",
+    "difficulty": 2,
+    "sender_name": "IRAS",
+    "sender_address": "notice@iras-gov.example.com",
+    "subject": "Tax refund of S$386.20 pending",
+    "body": "Dear taxpayer,\n\nYou have a pending tax refund of S$386.20. To receive it, confirm your bank card details within 3 days at iras-refund.example.com. Unclaimed refunds will be forfeited.\n\nInland Revenue Authority of Singapore",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "notice@iras-gov.example.com"
+      },
+      {
+        "type": "credential_request",
+        "evidence": "confirm your bank card details"
+      },
+      {
+        "type": "urgency",
+        "evidence": "within 3 days"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "iras-refund.example.com"
+      }
+    ],
+    "explanation": "IRAS emails come from iras.gov.sg and never ask for card details. Refunds go to the bank account you registered, with nothing to claim."
+  },
+  {
+    "id": "Q015",
+    "set": "pre",
+    "channel": "whatsapp",
+    "category": "ecommerce",
+    "difficulty": 2,
+    "sender_name": "Seller - Jia Hui",
+    "sender_address": "+65 8456 7712",
+    "subject": "",
+    "body": "Hi! Still have 2 concert tickets at S$150 each, cheaper than official. Many people asking, so pay a S$100 deposit by PayNow now to hold them. I'll send the e-tickets after.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "cheaper than official"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Many people asking"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "pay a S$100 deposit by PayNow now"
+      }
+    ],
+    "explanation": "Ticket scams ask for a deposit before you get anything. Buy only from the official ticketing site or a platform that holds your payment."
+  },
+  {
+    "id": "Q016",
+    "set": "pre",
+    "channel": "telegram",
+    "category": "investment",
+    "difficulty": 2,
+    "sender_name": "Gold Wealth Club",
+    "sender_address": "@goldwealth_sg_admin",
+    "subject": "",
+    "body": "Invest in gold with our AI trading app. Members earn 8% every week, fully guaranteed. Download the app at goldwealth-app.example.com and deposit S$1,000 to start.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "8% every week, fully guaranteed"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "goldwealth-app.example.com"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "deposit S$1,000"
+      }
+    ],
+    "explanation": "No real investment guarantees weekly returns. Apps from links instead of official app stores are a common way to steal money and data."
+  },
+  {
+    "id": "Q017",
+    "set": "pre",
+    "channel": "whatsapp",
+    "category": "social_impersonation",
+    "difficulty": 3,
+    "sender_name": "Unknown number",
+    "sender_address": "+65 9345 1288",
+    "subject": "",
+    "body": "Hi, it's Aisyah from your CCA! I accidentally sent my WhatsApp verification code to your number. Can you send me the 6-digit code you just got? Need it urgently.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "it's Aisyah from your CCA"
+      },
+      {
+        "type": "credential_request",
+        "evidence": "send me the 6-digit code"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Need it urgently"
+      }
+    ],
+    "explanation": "That code is for your own WhatsApp account. Sharing it lets a scammer take over your account and message your friends."
+  },
+  {
+    "id": "Q018",
+    "set": "pre",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 2,
+    "sender_name": "OCBC",
+    "sender_address": "OCBC (registered Sender ID)",
+    "subject": "",
+    "body": "OCBC: Your card ending 4821 was used for S$12.80 at GRAB. If this wasn't you, call 1800 363 3333 or check the OCBC app.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from OCBC's registered sender ID, has no link, and points to the bank's official hotline and app."
+  },
+  {
+    "id": "Q019",
+    "set": "pre",
+    "channel": "email",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "DBS Bank",
+    "sender_address": "ibanking.alert@dbs.com",
+    "subject": "PayNow transfer alert",
+    "body": "Dear customer,\n\nA PayNow transfer of S$250.00 to TAN WEI LING was made from your account on 14 Jan at 9:42pm.\n\nIf you did not make this transfer, call our 24-hour hotline at 1800 111 1111 immediately. We will never ask for your OTP or password by email.\n\nDBS Bank",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from dbs.com, has no link, asks for nothing, and gives the official hotline. Urgent wording alone doesn't make a message a scam."
+  },
+  {
+    "id": "Q020",
+    "set": "pre",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "SingPost",
+    "sender_address": "SingPost (registered Sender ID)",
+    "subject": "",
+    "body": "SingPost: Parcel RP987654321SG could not be delivered today. We will try again tomorrow. Track it at singpost.com/track. We never ask for payment by SMS.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. The registered sender ID, the real singpost.com address and no request for payment all point to a genuine message."
+  },
+  {
+    "id": "Q021",
+    "set": "post",
+    "channel": "sms",
+    "category": "bank",
+    "difficulty": 1,
+    "sender_name": "UOB",
+    "sender_address": "+65 8899 2310",
+    "subject": "",
+    "body": "UOB: Your card has been temporarily locked. Unlock it now at uob-unlock.example.com or it will be cancelled today.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "+65 8899 2310"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "uob-unlock.example.com"
+      },
+      {
+        "type": "urgency",
+        "evidence": "it will be cancelled today"
+      }
+    ],
+    "explanation": "A locked-card threat plus a link is a phishing pattern. Check your card status in the official UOB app or call the number on the back of your card."
+  },
+  {
+    "id": "Q022",
+    "set": "post",
+    "channel": "whatsapp",
+    "category": "parcel",
+    "difficulty": 1,
+    "sender_name": "J&T Express",
+    "sender_address": "+1 415 555 0199",
+    "subject": "",
+    "body": "J&T Express: Your package is held at customs. Pay the S$3.20 customs fee by tonight to release it: jt-customs.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "+1 415 555 0199"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "S$3.20 customs fee"
+      },
+      {
+        "type": "urgency",
+        "evidence": "by tonight"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "jt-customs.example.com"
+      }
+    ],
+    "explanation": "Customs charges are not collected through WhatsApp links. The overseas number and the deadline are both warning signs."
+  },
+  {
+    "id": "Q023",
+    "set": "post",
+    "channel": "telegram",
+    "category": "job",
+    "difficulty": 1,
+    "sender_name": "Agnes (Recruiter)",
+    "sender_address": "@remote_jobs_sg_agnes",
+    "subject": "",
+    "body": "Hi, your resume was recommended to us. Work from home 30 minutes a day and earn S$1,200 a week, just helping to boost hotel ratings. Interested? Reply 1.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "unusual_channel",
+        "evidence": "@remote_jobs_sg_agnes"
+      },
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "earn S$1,200 a week"
+      }
+    ],
+    "explanation": "Rating tasks that pay well for little time are a common job scam. Later you are asked to pay to unlock bigger tasks or withdraw earnings."
+  },
+  {
+    "id": "Q024",
+    "set": "post",
+    "channel": "email",
+    "category": "government",
+    "difficulty": 2,
+    "sender_name": "Singapore Police Force",
+    "sender_address": "eservices@spf-gov-sg.example.com",
+    "subject": "Unpaid traffic fine",
+    "body": "Dear sir/madam,\n\nYou have an unpaid traffic fine of S$150 for an offence on 3 Jan. Pay within 48 hours at spf-fines.example.com to avoid a court summons.\n\nTraffic Police",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "eservices@spf-gov-sg.example.com"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "unpaid traffic fine of S$150"
+      },
+      {
+        "type": "urgency",
+        "evidence": "within 48 hours"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "spf-fines.example.com"
+      }
+    ],
+    "explanation": "Police emails come from gov.sg addresses. Check any fine yourself on the official Police or OneMotoring website, never through an email link."
+  },
+  {
+    "id": "Q025",
+    "set": "post",
+    "channel": "whatsapp",
+    "category": "ecommerce",
+    "difficulty": 2,
+    "sender_name": "Seller - Daniel",
+    "sender_address": "+65 9876 1203",
+    "subject": "",
+    "body": "iPhone 16 Pro, still sealed, only S$700. Selling fast because I'm moving overseas. Pay by bank transfer first and I'll courier it to you, no meet-up.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "only S$700"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Selling fast"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "Pay by bank transfer first"
+      }
+    ],
+    "explanation": "A new phone far below market price, pressure to decide and payment before delivery are signs of a fake seller."
+  },
+  {
+    "id": "Q026",
+    "set": "post",
+    "channel": "telegram",
+    "category": "investment",
+    "difficulty": 2,
+    "sender_name": "Mentor Kelvin",
+    "sender_address": "@kelvin_forex_mentor",
+    "subject": "",
+    "body": "I turned S$2,000 into S$18,000 in one month with forex. Let me manage your account, profit guaranteed. Transfer to my company account to start: kelvinfx.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "profit guaranteed"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "Transfer to my company account"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "kelvinfx.example.com"
+      }
+    ],
+    "explanation": "Strangers offering to manage your money with guaranteed profit are running a scam. Check any firm on the MAS Financial Institutions Directory."
+  },
+  {
+    "id": "Q027",
+    "set": "post",
+    "channel": "whatsapp",
+    "category": "social_impersonation",
+    "difficulty": 3,
+    "sender_name": "Unknown number",
+    "sender_address": "+65 8123 9090",
+    "subject": "",
+    "body": "Hi, this is Ms Lim, your lecturer. I'm in a meeting and can't talk. Can you quickly buy two S$50 Google Play gift cards for a student event and send me the codes? I'll pay you back.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "this is Ms Lim, your lecturer"
+      },
+      {
+        "type": "unusual_channel",
+        "evidence": "can't talk"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "buy two S$50 Google Play gift cards"
+      }
+    ],
+    "explanation": "Gift card codes work like cash and can't be traced. Check with your lecturer through school email or in person before doing anything."
+  },
+  {
+    "id": "Q028",
+    "set": "post",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 2,
+    "sender_name": "UOB",
+    "sender_address": "UOB (registered Sender ID)",
+    "subject": "",
+    "body": "UOB: You added a new payee, NG KAI XIN, to your account. If you did not do this, call 1800 222 2121 immediately.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from UOB's registered sender ID, contains no link and gives the bank's official hotline."
+  },
+  {
+    "id": "Q029",
+    "set": "post",
+    "channel": "email",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "CPF Board",
+    "sender_address": "noreply@cpf.gov.sg",
+    "subject": "Your CPF yearly statement is ready",
+    "body": "Dear member,\n\nYour 2026 CPF yearly statement is ready. To view it, go to cpf.gov.sg yourself and log in with Singpass.\n\nWe will never ask you to log in through a link in an email or SMS.\n\nCPF Board",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from cpf.gov.sg and tells you to visit the site yourself rather than clicking a link. Mentioning Singpass alone doesn't make it a scam."
+  },
+  {
+    "id": "Q030",
+    "set": "post",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "gov.sg",
+    "sender_address": "gov.sg (registered Sender ID)",
+    "subject": "",
+    "body": "gov.sg: SCAM ALERT. Scammers are impersonating MOM officers. Government officials will never ask you to transfer money. If unsure, call the ScamShield Helpline at 1799.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. Alarming words like SCAM ALERT can be real. It comes from the gov.sg sender ID, asks for nothing and points to the official 1799 helpline."
+  },
+  {
+    "id": "Q031",
+    "set": "delayed",
+    "channel": "sms",
+    "category": "bank",
+    "difficulty": 1,
+    "sender_name": "POSB",
+    "sender_address": "+44 7700 900123",
+    "subject": "",
+    "body": "POSB: Your PayLah! wallet will be deactivated today. Reactivate now to keep using it: posb-paylah.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "+44 7700 900123"
+      },
+      {
+        "type": "urgency",
+        "evidence": "will be deactivated today"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "posb-paylah.example.com"
+      }
+    ],
+    "explanation": "An overseas number posing as POSB with a same-day threat and a link is phishing. Open the official app yourself to check."
+  },
+  {
+    "id": "Q032",
+    "set": "delayed",
+    "channel": "whatsapp",
+    "category": "parcel",
+    "difficulty": 1,
+    "sender_name": "Lazada Logistics",
+    "sender_address": "+60 12 345 6789",
+    "subject": "",
+    "body": "Lazada: Your order can't be shipped because the shipping fee was underpaid. Pay S$1.50 within 24 hours: lazada-shipfee.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "+60 12 345 6789"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "Pay S$1.50"
+      },
+      {
+        "type": "urgency",
+        "evidence": "within 24 hours"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "lazada-shipfee.example.com"
+      }
+    ],
+    "explanation": "Shipping fees are paid at checkout, not later through a WhatsApp link. Check your order in the official Lazada app."
+  },
+  {
+    "id": "Q033",
+    "set": "delayed",
+    "channel": "telegram",
+    "category": "job",
+    "difficulty": 1,
+    "sender_name": "Grace (Hiring Manager)",
+    "sender_address": "@sg_easyjob_grace",
+    "subject": "",
+    "body": "Hiring now! Earn S$150 an hour opening digital Pokemon card packs from home. No interview needed. Limited slots, sign up today.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "unusual_channel",
+        "evidence": "@sg_easyjob_grace"
+      },
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "Earn S$150 an hour opening digital Pokemon card packs"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Limited slots, sign up today"
+      }
+    ],
+    "explanation": "Police warned in 2026 of job scams built around online trading card tasks. Victims are later asked to deposit money to unlock tasks."
+  },
+  {
+    "id": "Q034",
+    "set": "delayed",
+    "channel": "email",
+    "category": "government",
+    "difficulty": 2,
+    "sender_name": "ICA",
+    "sender_address": "services@ica-gov.example.com",
+    "subject": "Passport application issue",
+    "body": "Dear applicant,\n\nYour passport application has an issue and will be rejected. Pay the S$70 processing fee and upload a copy of your NRIC within 24 hours at ica-renew.example.com.\n\nImmigration & Checkpoints Authority",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "services@ica-gov.example.com"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "Pay the S$70 processing fee"
+      },
+      {
+        "type": "credential_request",
+        "evidence": "upload a copy of your NRIC"
+      },
+      {
+        "type": "urgency",
+        "evidence": "within 24 hours"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "ica-renew.example.com"
+      }
+    ],
+    "explanation": "ICA emails come from ica.gov.sg. Never upload your NRIC or pay through an email link; check your application on the official ICA website."
+  },
+  {
+    "id": "Q035",
+    "set": "delayed",
+    "channel": "whatsapp",
+    "category": "ecommerce",
+    "difficulty": 2,
+    "sender_name": "Buyer - Melissa",
+    "sender_address": "+65 9001 4477",
+    "subject": "",
+    "body": "Hi, I'll buy your bicycle for S$300. Carousell needs you to verify that you can receive payments. Go to carousell-verify.example.com and enter your card details.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "unusual_channel",
+        "evidence": "+65 9001 4477"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "carousell-verify.example.com"
+      },
+      {
+        "type": "credential_request",
+        "evidence": "enter your card details"
+      }
+    ],
+    "explanation": "You never need to give card details to receive money. Fake buyers move the chat to WhatsApp and send look-alike payment pages."
+  },
+  {
+    "id": "Q036",
+    "set": "delayed",
+    "channel": "telegram",
+    "category": "investment",
+    "difficulty": 2,
+    "sender_name": "SG Property Fund",
+    "sender_address": "@sgproperty_fund_vip",
+    "subject": "",
+    "body": "Own a share of a Sentosa condo from just S$300. Returns of 20% a month, backed by our insider team. Offer ends tonight: propfund.example.com",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "too_good_to_be_true",
+        "evidence": "Returns of 20% a month"
+      },
+      {
+        "type": "urgency",
+        "evidence": "Offer ends tonight"
+      },
+      {
+        "type": "suspicious_link",
+        "evidence": "propfund.example.com"
+      }
+    ],
+    "explanation": "Returns of 20% a month don't exist in real property investment, and a deadline is there to stop you checking."
+  },
+  {
+    "id": "Q037",
+    "set": "delayed",
+    "channel": "whatsapp",
+    "category": "social_impersonation",
+    "difficulty": 3,
+    "sender_name": "Unknown number",
+    "sender_address": "+65 8222 3344",
+    "subject": "",
+    "body": "Hey bro it's Jun Hao, this is my new number. Can you lend me S$150 till Friday? My bank app got locked. Just PayNow to this number, don't tell anyone ok.",
+    "is_phishing": true,
+    "red_flags": [
+      {
+        "type": "spoofed_sender",
+        "evidence": "this is my new number"
+      },
+      {
+        "type": "payment_request",
+        "evidence": "lend me S$150"
+      },
+      {
+        "type": "unusual_channel",
+        "evidence": "don't tell anyone"
+      }
+    ],
+    "explanation": "A 'new number' asking for money and secrecy is a fake friend scam. Call your friend on their old number first."
+  },
+  {
+    "id": "Q038",
+    "set": "delayed",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 2,
+    "sender_name": "Grab",
+    "sender_address": "Grab (registered Sender ID)",
+    "subject": "",
+    "body": "Grab: 731905 is your Grab verification code. Never share this code with anyone, including Grab staff.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. You get this code when you log in yourself. It comes from Grab's registered sender ID and warns you not to share it."
+  },
+  {
+    "id": "Q039",
+    "set": "delayed",
+    "channel": "email",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "IRAS",
+    "sender_address": "no-reply@iras.gov.sg",
+    "subject": "Your Notice of Assessment is ready",
+    "body": "Dear taxpayer,\n\nYour Notice of Assessment for Year of Assessment 2026 is ready. Log in to myTax Portal at mytax.iras.gov.sg to view it. Payment is due within one month of the notice date.\n\nIRAS will never ask for your bank card details by email.\n\nIRAS",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from iras.gov.sg, points to the real mytax.iras.gov.sg site and asks for no card details. A due date isn't a red flag by itself."
+  },
+  {
+    "id": "Q040",
+    "set": "delayed",
+    "channel": "sms",
+    "category": "legit",
+    "difficulty": 3,
+    "sender_name": "Shopee",
+    "sender_address": "Shopee (registered Sender ID)",
+    "subject": "",
+    "body": "Shopee: Your order 2601145XYZ has been delivered. Didn't receive it? Request a refund within 15 days in the Shopee app.",
+    "is_phishing": false,
+    "red_flags": [],
+    "explanation": "Legit. It comes from Shopee's registered sender ID, has no link and sends you to the official app."
+  }
+]
